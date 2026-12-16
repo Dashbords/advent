@@ -34,6 +34,12 @@ test('календарь открывает задания по местному
     assert.equal(await run("document.querySelectorAll('.day').length"), 31);
     assert.equal(await run("document.querySelectorAll('[data-available=true]').length"), 0);
     assert.ok(await run('document.documentElement.scrollWidth <= innerWidth'));
+    for (const [width, height] of [[320, 640], [360, 660], [390, 700]]) {
+      await send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: true });
+      const fits = await run(`(() => { const days = [...document.querySelectorAll('.day')]; return days.every(button => { const r = button.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight && r.left >= 0 && r.right <= innerWidth && r.height >= 44; }); })()`);
+      assert.ok(fits, `Все дни должны помещаться на экране ${width}×${height}`);
+    }
+    await send('Emulation.setDeviceMetricsOverride', { width: 320, height: 640, deviceScaleFactor: 1, mobile: true });
     assert.equal(await run("getComputedStyle(document.querySelector('.day')).gridColumnStart"), '2');
     assert.equal(await run("getComputedStyle(document.querySelector('.calendar')).gridTemplateColumns.split(' ').length"), 7);
     assert.ok(await run("[...document.querySelectorAll('.day')].every(button => button.getBoundingClientRect().height >= 44)"));
@@ -141,6 +147,7 @@ test('календарь открывает задания по местному
     fs.rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
   }
 });
+
 
 
 
