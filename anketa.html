@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Анкета для адвент-календаря</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f2ed;color:#30273a;font:16px/1.5 system-ui,sans-serif}main{max-width:680px;margin:auto;padding:20px 16px 48px}h1{font-size:1.75rem;line-height:1.2}p{color:#5d5064}fieldset{border:1px solid #e4d8df;border-radius:16px;background:white;margin:16px 0;padding:16px}legend{font-weight:700;padding:0 6px}label.option{display:flex;gap:10px;padding:8px 0;cursor:pointer}input[type=radio]{accent-color:#974d75;width:20px;height:20px;flex-shrink:0}textarea{width:100%;min-height:65px;border:1px solid #cbbac5;border-radius:9px;padding:10px;font:inherit;resize:vertical}button{border:0;border-radius:12px;padding:14px 18px;font:inherit;font-weight:700;background:#8b426b;color:white;cursor:pointer;width:100%}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #eaa7ce;outline-offset:2px}.hint{font-size:.9rem}.result{display:none;margin-top:16px}.result textarea{min-height:220px}#status{min-height:1.5em;color:#633857}
+</style>
+</head>
+<body><main><h1>Анкета для адвент-календаря ✨</h1><p>Выберите подходящий вариант в каждом вопросе. Если ни один не подходит, выберите «Другое» и напишите свой вариант в комментарии. Ответы автоматически сохраняются в этом браузере на этом устройстве.</p><form id="form"><div id="questions"></div><button type="submit">Я ответил на всё</button><p id="status" role="status" aria-live="polite"></p><div class="result" id="result"><label for="output">Все ответы одним текстом</label><textarea id="output" readonly></textarea><p class="hint">Если копирование не сработало, выделите и скопируйте текст вручную. Затем отправьте его мне в чате.</p></div></form></main>
+<script>
+const questions=[
+['Как вы передадите 31 задание или подарок?', ['Пришлю список в чат после анкеты — советую','Хочу заполнить их самостоятельно в календаре','Нужно помочь придумать все 31','Другое']],
+['Кто будет пользоваться календарём?', ['Ребёнок самостоятельно — советую','Ребёнок вместе со взрослым','В основном взрослый','Другое']],
+['Во сколько открывать новый день?', ['В 7:00 утра по времени устройства — советую','В 6:00 утра по времени устройства','С полуночи по времени устройства','Другое']],
+['Как поступить до 1 декабря 2026 года?', ['Показать календарь, но все дни оставить закрытыми — советую','Показать обратный отсчёт до начала','Другое']],
+['Что делать с днями, которые ребёнок пропустил?', ['Они остаются доступными для открытия в любой последующий день — советую','Открывать только текущий день; прошлые доступны, если уже были открыты','Другое']],
+['Как отмечать выполнение задания?', ['Добавить необязательную кнопку «Выполнено» — советую','Только отмечать, что день был открыт','Другое']],
+['Какой вид календаря вам нравится?', ['Сетка из 31 праздничного окошка — советую','Список дней с крупными карточками','Другое']],
+['Какое оформление предпочитаете?', ['Уютное зимнее, без привязки к полу — советую','Яркое и сказочное','Минималистичное','Другое']],
+['Нужно ли добавлять изображения и звук?', ['Без звука; праздничные украшения средствами страницы — советую','Добавить звук с возможностью выключить','Я предоставлю изображения','Другое']],
+['Нужна ли защита секретов от ребёнка?', ['Достаточно скрыть будущие дни в интерфейсе — советую','Нужна более серьёзная защита; обсудим возможности','Другое']],
+['На каком устройстве будет открываться календарь?', ['На одном телефоне в одном браузере — советую','На нескольких устройствах','Пока не знаю','Другое']],
+['Нужно ли работать без интернета после получения файлов?', ['Да, открывать страницу локально без интернета — советую','Интернет допустим','Другое']]
+];
+const key='advent-anketa-2026-v1', form=document.querySelector('#form'), container=document.querySelector('#questions'), status=document.querySelector('#status');
+questions.forEach((q,i)=>{const f=document.createElement('fieldset'),l=document.createElement('legend');l.textContent=(i+1)+'. '+q[0];f.append(l);q[1].forEach((answer,j)=>{const label=document.createElement('label');label.className='option';const radio=document.createElement('input');radio.type='radio';radio.name='q'+i;radio.value=answer;radio.required=true;const span=document.createElement('span');span.textContent=answer;label.append(radio,span);f.append(label)});const label=document.createElement('label');label.textContent='Комментарий (необязательно)';label.htmlFor='comment'+i;const t=document.createElement('textarea');t.id='comment'+i;t.name='comment'+i;t.placeholder='Ваш комментарий или свой вариант';f.append(label,t);container.append(f)});
+function save(){try{const data={};new FormData(form).forEach((v,k)=>data[k]=v);localStorage.setItem(key,JSON.stringify(data));status.textContent='Ответы сохранены на этом устройстве.'}catch(e){status.textContent='Не удалось сохранить ответы в браузере. Скопируйте их перед закрытием страницы.'}}
+try{const data=JSON.parse(localStorage.getItem(key)||'{}');Object.entries(data).forEach(([k,v])=>{const el=form.elements.namedItem(k);if(!el)return;if(el instanceof RadioNodeList)el.value=v;else el.value=v})}catch(e){status.textContent='Не удалось восстановить сохранённые ответы.'}
+form.addEventListener('input',save);form.addEventListener('change',save);
+form.addEventListener('submit',async e=>{e.preventDefault();const lines=['Ответы на анкету для адвент-календаря:'];questions.forEach((q,i)=>{const selected=form.querySelector('input[name="q'+i+'"]:checked');const comment=form.elements['comment'+i].value.trim();lines.push('\n'+(i+1)+'. '+q[0]+'\nОтвет: '+selected.value+(comment?'\nКомментарий: '+comment:''))});const output=document.querySelector('#output');output.value=lines.join('\n');document.querySelector('#result').style.display='block';try{await navigator.clipboard.writeText(output.value);status.textContent='Ответы скопированы. Отправьте их мне в чате.'}catch(e){output.focus();output.select();try{if(document.execCommand('copy'))status.textContent='Ответы скопированы. Отправьте их мне в чате.';else throw Error()}catch(err){status.textContent='Скопируйте выделенный текст вручную и отправьте мне в чате.'}}});
+</script></body></html>

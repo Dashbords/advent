@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Новогодний календарь</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<div class="chimney-smoke" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<div class="side-lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="snow snow-back" aria-hidden="true"></div><div class="snow snow-front" aria-hidden="true"></div>
+<header class="hero">
+  <div class="hero-copy"><div class="eyebrow">✦ &nbsp; ДЕКАБРЬ 2026 &nbsp; ✦</div><h1>Время<br><em>чудес</em></h1><p class="intro">Каждый день декабря хранит<br>маленький новогодний секрет</p></div>
+  <svg class="village" viewBox="0 0 720 250" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs><linearGradient id="hill" x2="0" y2="1"><stop stop-color="#dfeaff"/><stop offset="1" stop-color="#aeb9df"/></linearGradient><linearGradient id="glow" x2="0" y2="1"><stop stop-color="#fff4ba"/><stop offset="1" stop-color="#f3b96b"/></linearGradient></defs>
+    <circle cx="588" cy="49" r="30" fill="#fff1be" opacity=".15"/><circle cx="588" cy="49" r="20" fill="#fff2c8"/>
+    <g fill="#fff3c8" opacity=".85"><circle cx="81" cy="54" r="2"/><circle cx="151" cy="22" r="1.5"/><circle cx="267" cy="61" r="2"/><circle cx="355" cy="26" r="1.5"/><circle cx="464" cy="49" r="2"/><circle cx="666" cy="91" r="1.5"/></g>
+    <path d="M0 178 Q100 134 216 177 T455 174 T720 156 V250 H0Z" fill="#818bb7"/><path d="M0 203 Q130 161 260 202 T500 194 T720 183 V250 H0Z" fill="url(#hill)"/>
+    <g fill="#263d55"><path d="M52 206l28-75 28 75z"/><path d="M47 184l33-68 33 68z"/><path d="M535 211l30-91 30 91z"/><path d="M529 186l36-76 36 76z"/><path d="M640 209l21-64 21 64z"/></g>
+    <g fill="#dae8f5"><path d="M51 179l29-63 30 63-13-5-17-31-17 31z"/><path d="M532 182l33-72 34 72-13-5-21-42-20 42z"/></g>
+    <g><path d="M143 142h105v70H143z" fill="#805879"/><path d="M132 145l64-55 64 55z" fill="#4f3d67"/><path d="M129 145l67-59 67 59-12 1-55-46-55 46z" fill="#e8f2ff"/><path d="M158 164h25v27h-25z M210 164h24v27h-24z" fill="url(#glow)"/><path d="M184 177h22v35h-22z" fill="#563c5c"/><path d="M167 164v27m-9-13h25m39-14v27m-12-13h24" stroke="#986b69" stroke-width="2"/></g>
+    <g><path d="M333 119h139v96H333z" fill="#a57375"/><path d="M319 123l84-70 84 70z" fill="#62475e"/><path d="M315 122l88-74 88 74-15 2-73-60-73 60z" fill="#f0f7ff"/><path d="M428 69V48h17v34" fill="#725166"/><path d="M349 145h29v32h-29z M428 145h29v32h-29z" fill="url(#glow)"/><path d="M391 173h26v42h-26z" fill="#62495e"/><path d="M363 145v32m-14-16h29m64-16v32m-14-16h29" stroke="#a96f68" stroke-width="2"/><circle cx="411" cy="195" r="2" fill="#f8d688"/></g>
+    <path d="M0 228 Q160 199 295 226 T570 221 T720 220 V250 H0Z" fill="#f3f7ff"/>
+    <g fill="#fff" opacity=".8"><circle cx="110" cy="99" r="2"/><circle cx="288" cy="118" r="3"/><circle cx="514" cy="95" r="2"/><circle cx="619" cy="120" r="3"/></g>
+  </svg>
+</header>
+<p class="progress" id="counter" aria-live="polite">Выполнено: 0 из 31</p>
+<p id="storage-warning" role="status" hidden>Не удалось сохранить прогресс. Он будет доступен только до закрытия страницы.</p>
+<div class="legend" aria-label="Обозначения состояний"><span>🔒 закрыт</span><span>✨ доступен</span><span>📖 открыт</span><span>✅ выполнен</span></div>
+<section class="calendar-panel" aria-label="Новогодний календарь"><div class="weekdays" aria-hidden="true"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span></div><div id="calendar" class="calendar" aria-label="Дни декабря"></div><div class="panel-footer" aria-hidden="true">✦ &nbsp; ❄ &nbsp; ✦</div></section>
+</main>
+<dialog id="card" aria-labelledby="card-title">
+<div id="card-illustration" class="card-illustration" aria-hidden="true" hidden></div>
+<h2 id="card-title"></h2><p id="card-content"></p><p id="adult" hidden>Выполняй вместе со взрослым</p>
+<button id="done" type="button" hidden aria-pressed="false">Выполнено</button>
+<button id="close" type="button">Закрыть</button>
+</dialog>
+<script src="script.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
