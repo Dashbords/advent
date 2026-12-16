@@ -38,12 +38,18 @@ test('календарь открывает задания по местному
       await send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: true });
       const fits = await run(`(() => { const days = [...document.querySelectorAll('.day')]; return days.every(button => { const r = button.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight && r.left >= 0 && r.right <= innerWidth && r.height >= 44; }); })()`);
       assert.ok(fits, `Все дни должны помещаться на экране ${width}×${height}`);
+      const layout = await run(`(() => { const hero = document.querySelector('.hero').getBoundingClientRect(); const counter = document.querySelector('#counter').getBoundingClientRect(); const legend = document.querySelector('.legend').getBoundingClientRect(); const days = [...document.querySelectorAll('.day')].map(b => b.getBoundingClientRect()); const rows = [...new Set(days.map(r => Math.round(r.top)))]; const gaps = rows.slice(1).map((top, i) => top - rows[i]); return { below: counter.top >= hero.bottom - 1 && legend.top >= counter.bottom - 1, balanced: gaps.length === 4 && Math.max(...gaps) - Math.min(...gaps) <= 2 }; })()`);
+      assert.ok(layout.below && layout.balanced, `Счётчик и сетка должны располагаться ниже обложки равномерно на ${width}×${height}`);
     }
     await send('Emulation.setDeviceMetricsOverride', { width: 320, height: 640, deviceScaleFactor: 1, mobile: true });
     assert.equal(await run("getComputedStyle(document.querySelector('.day')).gridColumnStart"), '2');
     assert.equal(await run("getComputedStyle(document.querySelector('.calendar')).gridTemplateColumns.split(' ').length"), 7);
     assert.ok(await run("[...document.querySelectorAll('.day')].every(button => button.getBoundingClientRect().height >= 44)"));
     assert.equal(await run("[...document.querySelectorAll('.day')].every(button => button.getAttribute('aria-label'))"), true);
+    await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
+    assert.equal(await run("getComputedStyle(document.querySelector('.chimney-smoke i')).animationName"), 'none');
+    assert.equal(await run("getComputedStyle(document.querySelector('.snow')).animationName"), 'none');
+    await send('Emulation.setEmulatedMedia', { features: [] });
     await run("document.querySelector('[data-day=\"1\"]').focus()");
     await send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Enter', code: 'Enter', text: '\r', windowsVirtualKeyCode: 13 });
     await send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13 });
@@ -147,6 +153,8 @@ test('календарь открывает задания по местному
     fs.rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
   }
 });
+
+
 
 
 
