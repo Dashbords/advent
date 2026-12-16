@@ -38,6 +38,11 @@ test('календарь открывает задания по местному
       await send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: true });
       const fits = await run(`(() => { const days = [...document.querySelectorAll('.day')]; return days.every(button => { const r = button.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight && r.left >= 0 && r.right <= innerWidth && r.height >= 44; }); })()`);
       assert.ok(fits, `Все дни должны помещаться на экране ${width}×${height}`);
+      for (const time of [0, 4500, 9000, 14000]) {
+        const overflow = await run(`(() => { for (const animation of document.getAnimations()) { animation.pause(); animation.currentTime = ${time}; } const root = document.scrollingElement; return { horizontal: root.scrollWidth - innerWidth, vertical: root.scrollHeight - innerHeight }; })()`);
+        assert.ok(overflow.horizontal <= 1 && overflow.vertical <= 1, `Прокрутка ${JSON.stringify(overflow)} на экране ${width}×${height}, время ${time}`);
+      }
+      await run("document.getAnimations().forEach(animation => animation.play())");
       const layout = await run(`(() => { const hero = document.querySelector('.hero').getBoundingClientRect(); const counter = document.querySelector('#counter').getBoundingClientRect(); const legend = document.querySelector('.legend').getBoundingClientRect(); const days = [...document.querySelectorAll('.day')].map(b => b.getBoundingClientRect()); const rows = [...new Set(days.map(r => Math.round(r.top)))]; const gaps = rows.slice(1).map((top, i) => top - rows[i]); return { below: counter.top >= hero.bottom - 1 && legend.top >= counter.bottom - 1, balanced: gaps.length === 4 && Math.max(...gaps) - Math.min(...gaps) <= 2 }; })()`);
       assert.ok(layout.below && layout.balanced, `Счётчик и сетка должны располагаться ниже обложки равномерно на ${width}×${height}`);
     }
@@ -153,6 +158,7 @@ test('календарь открывает задания по местному
     fs.rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
   }
 });
+
 
 
 
