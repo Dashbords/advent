@@ -226,3 +226,12 @@ dialog::after { color: #d7b979; }
   .calendar { flex: 1; align-content: space-evenly; grid-auto-rows: minmax(44px, 1fr); }
   .day { height: 100%; min-height: 44px; }
 }
+/* Декоративные слои не должны увеличивать область прокрутки. */
+@media (max-width: 600px) and (orientation: portrait) {
+  html, body { overflow-x: clip; }
+  body { min-height: 100svh; background-size: cover; }
+  main { overflow: clip; }
+  .snow { inset: 0; transform: none; animation-name: snowfall-background; }
+  @keyframes snowfall-background { from { background-position-y: 0; } to { background-position-y: 180px; } }
+}
+@media (prefers-reduced-motion: reduce) { .snow { animation: none; } }
