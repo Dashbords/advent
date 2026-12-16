@@ -204,3 +204,13 @@ dialog::after { color: #d7b979; }
   .day { min-height: 44px; height: clamp(44px, 7.8vh, 54px); font-size: clamp(.72rem, 3vw, 1rem); padding: 0; }
   .panel-footer { display: none; }
 }
+.chimney-smoke i, .chimney-smoke::before, .chimney-smoke::after { position: absolute; left: 0; bottom: 0; width: 8vw; height: 6vw; min-width: 16px; min-height: 12px; margin-left: -2vw; border-radius: 50%; background: radial-gradient(ellipse, #f7f2e2d9 0%, #e1e4e4a8 30%, #becada55 58%, transparent 74%); filter: blur(2px); opacity: 0; animation: smoke-drift 9s ease-out infinite; }
+.chimney-smoke::before, .chimney-smoke::after { content: ''; }
+.chimney-smoke i:nth-child(1) { animation-delay: 0s; }
+.chimney-smoke i:nth-child(2) { animation-delay: -1.5s; }
+.chimney-smoke i:nth-child(3) { animation-delay: -3s; }
+.chimney-smoke i:nth-child(4) { animation-delay: -4.5s; }
+.chimney-smoke::before { animation-delay: -6s; }
+.chimney-smoke::after { animation-delay: -7.5s; }
+@keyframes smoke-drift { 0% { opacity: 0; transform: translate(0, 0) scale(.3); } 12% { opacity: .8; } 45% { opacity: .72; } 100% { opacity: 0; transform: translate(15vw, -23vw) scale(2.2); } }
+@media (prefers-reduced-motion: reduce) { .chimney-smoke i, .chimney-smoke::before, .chimney-smoke::after { animation: none; opacity: 0; } }
