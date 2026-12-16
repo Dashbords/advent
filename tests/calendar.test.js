@@ -43,6 +43,10 @@ test('календарь открывает задания по местному
         assert.ok(overflow.horizontal <= 1 && overflow.vertical <= 1, `Прокрутка ${JSON.stringify(overflow)} на экране ${width}×${height}, время ${time}`);
       }
       await run("document.getAnimations().forEach(animation => animation.play())");
+      await run("document.querySelector('[data-day=\"1\"]').click()");
+      assert.equal(await run("document.querySelector('#card').open"), true, `Карточка должна открываться на экране ${width}×${height}`);
+      await run("document.querySelector('#close').click()");
+      assert.equal(await run("document.querySelector('#card').open"), false);
       const layout = await run(`(() => { const hero = document.querySelector('.hero').getBoundingClientRect(); const counter = document.querySelector('#counter').getBoundingClientRect(); const legend = document.querySelector('.legend').getBoundingClientRect(); const days = [...document.querySelectorAll('.day')].map(b => b.getBoundingClientRect()); const rows = [...new Set(days.map(r => Math.round(r.top)))]; const gaps = rows.slice(1).map((top, i) => top - rows[i]); return { below: counter.top >= hero.bottom - 1 && legend.top >= counter.bottom - 1, balanced: gaps.length === 4 && Math.max(...gaps) - Math.min(...gaps) <= 2 }; })()`);
       assert.ok(layout.below && layout.balanced, `Счётчик и сетка должны располагаться ниже обложки равномерно на ${width}×${height}`);
     }
