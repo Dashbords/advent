@@ -220,6 +220,7 @@ dialog::after { color: #d7b979; }
   body::after { display: none; }
   main { min-height: 100svh; display: flex; flex-direction: column; padding: .4rem .5rem .5rem; }
   .hero { flex: 0 0 clamp(205px, 38svh, 255px); min-height: 0; }
+  .hero-copy { transform: translateY(-2rem); }
   .progress { flex: none; }
   .legend { flex: none; }
   .calendar-panel { flex: 1 0 auto; display: flex; flex-direction: column; justify-content: center; min-height: 245px; }
